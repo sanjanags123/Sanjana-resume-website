@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Sanjana G S</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Shared Header and Navigation Bar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="index.html" class="brand">Sanjana G S</a>
+
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html" class="active" aria-current="page">Resume</a></li>
+        
+        <li><a href="biodata.html">Bio-data</a></li>
+        
+      </ul>
+
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
+        Dark Mode
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Page Header with Print Button -->
+    <section class="card fade-section resume-header">
+      <div>
+        <h1>Sanjana G S</h1>
+        <p class="subtitle">USN: 4PM24CS129 &bull; CSE</p>
+        <p class="muted">PES Institute of Technology and Management, Shivamogga | sanjanags131@gmail.com</p>
+      </div>
+      <!-- Hidden automatically when printing via @media print in CSS -->
+      <button type="button" id="print-btn" class="btn no-print">Print Resume</button>
+    </section>
+
+    <!-- Education Table -->
+    <section class="card fade-section">
+      <h2>Education</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>Institution</th>
+              <th>Year</th>
+              <th>Percentage / CGPA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B E - Computer Science and Engineering</td>
+              <td>PES Institute of Technology and Management, Shivamogga</td>
+              <td>3rd year</td>
+              <td>7.86 CGPA </td>
+            </tr>
+            <tr>
+              <td>PUC</td>
+              <td>Athani comp PU College</td>
+              <td>2024</td>
+              <td>91.6%</td>
+            </tr>
+            <tr>
+              <td>SSLC</td>
+              <td>SJM School</td>
+              <td>2022</td>
+              <td>97.28 %</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="card fade-section">
+      <h2>Skills</h2>
+      <ul class="tag-list">
+        <li>C, C++, Java</li>
+        <li>HTML,MySQL</li>
+      </ul>
+    </section>
+
+   
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Sanjana G S | BCSL504 Web Technology Lab</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

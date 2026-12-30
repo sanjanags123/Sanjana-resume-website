@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Sanjana G S - Resume &amp; Bio-data</title>
+  <!-- Single external stylesheet (relative path) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Shared Header and Navigation Bar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="index.html" class="brand">Sanjana G S</a>
+
+      <!-- Mobile hamburger button (toggled with jQuery) -->
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        
+        <li><a href="biodata.html">Bio-data</a></li>
+        
+      </ul>
+
+      <!-- Light / Dark theme toggle button -->
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
+        Dark Mode
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Hero / Introduction Section -->
+    <section class="card hero fade-section">
+      <div class="hero-photo-wrap">
+        <!-- Place your photo at images/photo.jpg -->
+        <img src="images/photo.jpg" alt="Profile photo of [Your Name]" class="profile-photo">
+      </div>
+      <div class="hero-text">
+        <h1>Sanjana G S</h1>
+        <p class="subtitle">Computer Science and Engineering &bull; USN: 4PM24CS129</p>
+        <p class="muted">PES Institute of Technology and Management , Shivamogga</p>
+        <p>
+          Welcome to my Resume and Bio-data website created for the 5th semester
+          Web Technology Lab (BCSL504). 
+        </p>
+        <div class="btn-group">
+          <a href="resume.html" class="btn">View Resume</a>
+         
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Objective Section -->
+    <section class="card fade-section">
+      <h2>Career Objective</h2>
+      <p>
+        To secure a challenging role in software development where I can apply my programming and web development skills to build impactful solutions.
+      </p>
+    </section>
+
+    <!-- Quick Navigation Cards -->
+    <section class="card fade-section">
+      <h2>Quick Links</h2>
+      <div class="grid-3">
+        <a href="resume.html" class="quick-link">
+          <h3>Resume</h3>
+          <p>Education marks, technical skills, and certifications.</p>
+        </a>
+       
+        <a href="biodata.html" class="quick-link">
+          <h3>Bio-data</h3>
+          <p>Personal details, languages known, and hobbies.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Sanjana G S | BCSL504 Web Technology Lab</p>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN (full version, needed for fadeIn and slideToggle) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Single external script (relative path) -->
+  <script src="js/script.js"></script>
+</body>
+</html>

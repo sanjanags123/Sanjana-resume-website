@@ -1,0 +1,537 @@
+/* ===================================================
+   css/style.css - Single External Stylesheet
+   BCSL504 Web Technology Lab
+   =================================================== */
+
+/* 1. Theme Colors (Light Mode defaults) */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --border: #d1d5db;
+  --badge-bg: #dbeafe;
+  --badge-text: #1e3a8a;
+  --error: #dc2626;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+}
+
+/* Dark Mode color overrides when body has .dark-theme */
+body.dark-theme {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --border: #334155;
+  --badge-bg: #1e3a5f;
+  --badge-text: #bfdbfe;
+  --error: #f87171;
+  --success-bg: #14532d;
+  --success-text: #bbf7d0;
+}
+
+/* 2. Basic Reset and Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+main {
+  flex: 1; /* Pushes footer to the bottom on short pages */
+  padding: 1.5rem 0;
+}
+
+.container {
+  width: 92%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+p {
+  margin-bottom: 0.6rem;
+}
+
+.subtitle {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 3. Navigation Bar */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  background-color: var(--bg);
+}
+
+/* Highlights the current active page */
+.nav-links a.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+body.dark-theme .nav-links a.active {
+  color: #0f172a;
+}
+
+.theme-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Hidden on desktop, shown on mobile */
+.menu-btn {
+  display: none;
+  font-size: 1.4rem;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+}
+
+/* 4. Cards and Sections */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* 5. Home Page Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.profile-photo {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background-color: var(--bg);
+  display: block;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+/* 6. Buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+body.dark-theme .btn {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+body.dark-theme .btn-outline {
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--badge-bg);
+}
+
+/* 7. Grids and Cards */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.quick-link {
+  display: block;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.quick-link:hover {
+  border-color: var(--accent);
+}
+
+/* 8. Resume Page */
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-list li {
+  padding: 0.35rem 0.8rem;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.simple-list {
+  padding-left: 1.25rem;
+}
+
+.simple-list li {
+  margin-bottom: 0.45rem;
+}
+
+/* 9. Tables (Resume & Bio-data) */
+.table-wrap {
+  overflow-x: auto; /* Allows horizontal scroll on very small phones */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.4rem;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+thead th {
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+.biodata-table th {
+  width: 32%;
+  background-color: var(--bg);
+}
+
+.signature {
+  margin-top: 1rem;
+}
+
+/* 10. Projects Page & Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.filter-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter-btn.active-filter {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+body.dark-theme .filter-btn.active-filter {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.project-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 12px;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-weight: 600;
+}
+
+.tools {
+  margin-top: auto;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* 11. Contact Page & Form */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+
+.contact-info {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.8rem;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.error-msg {
+  display: block;
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+  min-height: 1rem;
+}
+
+.success-msg {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* 12. Footer */
+.site-footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* 13. Responsive Layout (Mobile) */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none; /* Toggled open by jQuery slideToggle */
+    width: 100%;
+    flex-direction: column;
+    order: 3;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .btn-group {
+    justify-content: center;
+  }
+
+  .grid-3,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep navbar visible if user resizes from mobile back to desktop */
+@media (min-width: 769px) {
+  .nav-links {
+    display: flex !important;
+  }
+}
+
+/* 14. Print Styles (for Resume Print button) */
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  body.dark-theme {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .card {
+    border: none;
+    padding: 0.6rem 0;
+    margin-bottom: 0.6rem;
+    background: #ffffff !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #333333 !important;
+    color: #000000 !important;
+  }
+
+  thead th,
+  .biodata-table th,
+  .tag-list li {
+    background: #f0f0f0 !important;
+    color: #000000 !important;
+  }
+}
